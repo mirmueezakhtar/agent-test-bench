@@ -1,0 +1,10 @@
+{
+  "name": "agent-test-bench",
+  "version": "1.0.0",
+  "description": "Tests two versions of an AI agent against each other before you ship the new one",
+  "private": true,
+  "bin": { "agent-test-bench": "cli.js" },
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
