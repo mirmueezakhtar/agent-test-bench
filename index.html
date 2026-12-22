@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent test bench</title>
+<meta name="description" content="Test the new prompt of an AI agent against the old one, before your customers do.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Agent test bench</a>
+  <div class="acts"><button id="who" type="button">Agent: <b>practice agent</b></button><button id="load" type="button">Open tests</button><button id="save" type="button">Save tests</button><input type="file" id="file" accept=".json" hidden></div>
+</header>
+<section class="top">
+  <div class="pitch"><h1>Your new prompt sounds better. Does it still work?</h1><p>Put the old and the new prompt of your AI agent next to each other. Both answer the same questions, several times. The gate only opens if nothing important got worse.</p>
+    <div class="run"><button id="run" class="go" type="button"><span>Run the tests</span><i></i></button><label>Runs per question<select id="runs"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label></div><p id="error" role="alert"></p></div>
+  <div id="gate" class="wait"><svg viewBox="0 0 520 300" role="img" aria-labelledby="gatesay">
+    <rect class="road" x="0" y="226" width="520" height="46" rx="6"/><path class="marks" d="M14 249H506"/>
+    <g id="bot"><rect x="0" y="0" width="66" height="50" rx="15"/><path class="ant" d="M33 0V-13"/><circle class="ant2" cx="33" cy="-17" r="5"/><circle class="eye" cx="22" cy="24" r="6"/><circle class="eye" cx="44" cy="24" r="6"/><path class="mouth" d="M24 38q9 5 18 0"/><circle class="wheel" cx="16" cy="56" r="9"/><circle class="wheel" cx="50" cy="56" r="9"/></g>
+    <g class="post"><rect x="330" y="118" width="26" height="114" rx="5"/><circle id="lamp" cx="343" cy="104" r="13"/></g>
+    <g id="arm"><rect x="196" y="140" width="150" height="17" rx="6"/><path d="M214 140h24l-9 17h-24zM262 140h24l-9 17h-24zM310 140h20l-9 17h-20z"/><circle cx="343" cy="148.500" r="13"/></g>
+  </svg><div id="gatesay" aria-live="polite"><b>The gate is closed</b><span>Run the tests to find out if the new version may go out.</span></div></div>
+</section>
+<section class="prompts">
+  <div class="sheet a"><label for="pa">Old prompt <small>the one your users have now</small></label><textarea id="pa" spellcheck="false" rows="9"></textarea></div>
+  <div class="sheet b"><label for="pb">New prompt <small>the one you want to ship</small></label><textarea id="pb" spellcheck="false" rows="9"></textarea></div>
+  <details class="diff" open><summary>What you changed</summary><p id="diff"></p></details>
+</section>
+<section class="results">
+  <div class="rh"><h2 id="suite">Tests</h2><div id="score" hidden></div><button id="add" type="button">Add a test</button></div>
+  <div id="why" hidden></div>
+  <div id="rows"></div>
+</section>
+<dialog id="settings"><form method="dialog"><h2>Which agent do you want to test?</h2><p>The practice agent is a small program that follows its prompt. It needs no key. For your own prompts, connect a model.</p>
+  <label>Agent<select id="preset"><option value="">Practice agent (no key needed)</option></select></label>
+  <div id="model" hidden><label>Address<input id="base" spellcheck="false" autocomplete="off"></label><label>Model<input id="mname" spellcheck="false" autocomplete="off"></label><label id="keyrow">API key<input id="key" type="password" autocomplete="off"></label><p class="note">The key stays in this tab and is gone when you close it. Every run costs tokens: tests, times runs, times two.</p></div>
+  <div class="row"><button type="button" id="try" hidden>Test the model</button><span id="tryout" role="status"></span><button class="main" value="ok">Use this agent</button></div></form></dialog>
+<dialog id="edit"><form method="dialog"><h2 id="edith">Add a test</h2><label>Name<input id="ename" maxlength="80"></label><label>What does the user write?<textarea id="einput" rows="3"></textarea></label><fieldset><legend>The answer is right if it</legend><div id="echecks"></div><button type="button" id="echeck">Add a check</button></fieldset>
+  <label class="tick"><input type="checkbox" id="emust"><span>This must work every time</span></label><p id="eerr" role="alert"></p><div class="row"><button type="button" id="edel" hidden>Delete</button><span></span><button value="no">Cancel</button><button type="button" class="main" id="eok">Save test</button></div></form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
